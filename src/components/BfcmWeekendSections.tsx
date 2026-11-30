@@ -147,7 +147,7 @@ const BFCM_FAQS = [
   },
   {
     q: "When Does The Sale End?",
-    a: "The Black Friday / Cyber Monday 25% Off Sitewide sale ends Monday, November 30, 2026, at 11:59 p.m. Pacific Time. Our storewide Buy 3, Get 1 Free promotion continues as our ongoing multi-item offer.",
+    a: "The Cyber Monday 25% Off Sitewide sale ends Monday, November 30, 2026, at 11:59 p.m. Pacific Time. Our storewide Buy 3, Get 1 Free promotion continues as our ongoing multi-item offer.",
   },
   {
     q: "When Will My Order Arrive?",
@@ -174,8 +174,8 @@ export const BfcmAnnouncementBar = () => {
       <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
         <p className="text-xs sm:text-sm font-black tracking-wide">
           {timer.isFinalDay
-            ? "Final Day: 25% Off Sitewide Ends Tonight At 11:59 p.m. PT."
-            : "Black Friday Sale: 25% Off Sitewide."}
+            ? "Cyber Monday Sale — Final Day: 25% Off Sitewide Ends Tonight At 11:59 p.m. PT."
+            : "Cyber Monday Sale: 25% Off Sitewide."}
         </p>
         <span
           aria-live="off"
@@ -216,10 +216,10 @@ export const BfcmHeroSection = () => {
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F5C43] border border-white/15 px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-white">
                 <Tag className="h-3.5 w-3.5" />
-                {timer.isFinalDay ? "Black Friday Sale · Final Hours" : "Gifts With Attitude Sale"}
+                {timer.isFinalDay ? "Cyber Monday Sale · Final Hours" : "Cyber Monday · Gifts With Attitude Sale"}
               </span>
               <span className="inline-flex items-center rounded-full bg-[#C62828] px-3.5 py-1 text-xs font-black uppercase tracking-wider text-white shadow-md">
-                Black Friday Sale — 25% Off Sitewide
+                Cyber Monday Sale — 25% Off Sitewide
               </span>
             </div>
 

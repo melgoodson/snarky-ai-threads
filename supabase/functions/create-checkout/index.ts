@@ -78,7 +78,7 @@ serve(withAllowedOrigin(async (req) => {
       discountAlreadyApplied
         ? null
         : bfcmActive && bfcm25Discount >= rawBogoDiscount
-        ? "BFCM 25% Off Sitewide"
+        ? "Cyber Monday 25% Off Sitewide"
         : rawBogoDiscount > 0
         ? "Buy 3, Get 1 Free"
         : null;

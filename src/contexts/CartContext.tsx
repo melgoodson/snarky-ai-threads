@@ -73,7 +73,7 @@ export function calculateBogoDiscount(cartItems: CartItem[]) {
     activePromoType === 'bfcm25' ? bfcm25Discount : rawBogoDiscount;
   const activePromoLabel =
     activePromoType === 'bfcm25'
-      ? 'Black Friday 25% Off Sitewide (Auto-Applied)'
+      ? 'Cyber Monday 25% Off Sitewide (Auto-Applied)'
       : activePromoType === 'bogo'
       ? `Buy 3, Get 1 Free (${freeItemsCount} FREE)`
       : '';
@@ -208,7 +208,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       const nextCount = prev.reduce((s, it) => s + it.quantity, 0) + 1;
       const rem = nextCount % 4;
       const bogoMessage = isBfcmActive()
-        ? '🔥 Black Friday 25% Off Sitewide Auto-Applied in Cart! (Or Mix & Match 4 items with Buy 3, Get 1 Free)'
+        ? '🔥 Cyber Monday 25% Off Sitewide Auto-Applied in Cart! (Or Mix & Match 4 items with Buy 3, Get 1 Free)'
         : rem === 0
         ? '🎉 Buy 3, Get 1 FREE Applied! 1 item is now FREE!'
         : rem === 3

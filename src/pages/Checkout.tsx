@@ -473,7 +473,7 @@ const Checkout = () => {
             : Number(item.price);
         const promoTag =
           promoRatio < 1 && activePromoLabel
-            ? ` [${activePromoLabel.includes('25%') ? '25% Off BFCM' : 'Buy 3 Get 1 Free'}]`
+            ? ` [${activePromoLabel.includes('25%') ? '25% Off Cyber Monday' : 'Buy 3 Get 1 Free'}]`
             : '';
         return {
           ...item,

@@ -635,7 +635,7 @@ const DesignDetail = () => {
                           ${currentPricing.originalPrice.toFixed(2)}
                         </p>
                         <span className="text-xs font-black text-white bg-[#C62828] px-2.5 py-1 rounded-full">
-                          BLACK FRIDAY: 25% OFF AT CHECKOUT
+                          CYBER MONDAY: 25% OFF AT CHECKOUT
                         </span>
                       </div>
                       <div className="rounded-xl bg-[#111111] text-white border border-white/15 px-3.5 py-2.5 text-xs space-y-0.5">

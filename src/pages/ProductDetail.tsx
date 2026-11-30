@@ -848,7 +848,7 @@ const ProductDetail = () => {
                   SAVE ${savings.toFixed(0)}
                 </span>
                 <span className="inline-flex items-center gap-1 bg-[#C62828] text-white text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
-                  🔥 BLACK FRIDAY: 25% OFF SITEWIDE
+                  🔥 CYBER MONDAY: 25% OFF SITEWIDE
                 </span>
                 <span className="inline-flex items-center gap-1 bg-primary/15 text-primary border border-primary/30 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
                   OR BUY 3, GET 1 FREE
@@ -858,7 +858,7 @@ const ProductDetail = () => {
               {/* BFCM Primary + Secondary Offer Callout */}
               <div className="mt-3 p-3.5 rounded-xl bg-[#111111] text-white border border-white/15 space-y-1">
                 <div className="text-xs sm:text-sm font-bold">
-                  <span className="text-[#ef5350] font-black uppercase tracking-wider">Black Friday Sale: </span>
+                  <span className="text-[#ef5350] font-black uppercase tracking-wider">Cyber Monday Sale: </span>
                   Take <strong>25% Off Sitewide</strong> (auto-applied at checkout through Nov 30, 11:59 p.m. PT).
                 </div>
                 <p className="text-[11px] text-white/70">

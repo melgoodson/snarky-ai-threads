@@ -134,7 +134,7 @@ export const BestSellersPopup = () => {
               </span>
               <span className="text-white/30">•</span>
               <span className="inline-flex items-center rounded-full bg-[#C62828] px-3 py-0.5 text-[11px] font-black uppercase tracking-wider text-white shadow-sm">
-                {timer.isFinalDay ? "BLACK FRIDAY SALE: FINAL HOURS" : "BLACK FRIDAY SALE"}
+                {timer.isFinalDay ? "CYBER MONDAY SALE: FINAL HOURS" : "CYBER MONDAY SALE"}
               </span>
             </div>
 

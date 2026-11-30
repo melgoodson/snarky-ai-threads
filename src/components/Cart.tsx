@@ -89,7 +89,7 @@ export const Cart = () => {
               </p>
               <div className="mt-4 inline-flex items-center gap-2 bg-[#C62828]/15 border border-[#C62828]/40 text-[#ef5350] px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider">
                 <Gift className="h-4 w-4" />
-                Black Friday: 25% Off Sitewide • Or Buy 3, Get 1 Free
+                Cyber Monday: 25% Off Sitewide • Or Buy 3, Get 1 Free
               </div>
             </div>
           ) : (
@@ -101,7 +101,7 @@ export const Cart = () => {
                     <Gift className="h-4 w-4 shrink-0 text-[#ef5350]" />
                     <span>
                       {activePromoType === 'bfcm25'
-                        ? `🔥 BLACK FRIDAY 25% OFF SITEWIDE APPLIED! (-$${bogoDiscount.toFixed(2)})`
+                        ? `🔥 CYBER MONDAY 25% OFF SITEWIDE APPLIED! (-$${bogoDiscount.toFixed(2)})`
                         : freeItemsCount > 0 && rem === 0
                         ? `🎉 BUY 3, GET 1 FREE APPLIED! (${freeItemsCount} item${freeItemsCount > 1 ? 's' : ''} FREE)`
                         : rem === 3
