@@ -387,9 +387,13 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
           fetchedDesigns = fetchedDesigns.filter((d) =>
             ["RBF Champion", "Snarky Humans", "White Idol Morning", "Dark"].some((t) => d.title.includes(t))
           );
-        } else if (slug.includes("christmas") || slug.includes("white-elephant") || slug.includes("gag")) {
+        } else if (slug.includes("christmas") || slug.includes("holiday")) {
           fetchedDesigns = fetchedDesigns.filter((d) =>
-            ["Choking Hazard", "Dig Bick", "Free Hugs", "Abduct Me", "Sasquatches", "Dark", "RBF Champion", "Snarky Humans"].some((t) => d.title.includes(t))
+            ["Santa", "Christmas", "Hot Cocoa", "Snowman", "Choking Hazard", "Dig Bick", "Free Hugs", "Abduct Me", "RBF Champion"].some((t) => d.title.includes(t))
+          );
+        } else if (slug.includes("white-elephant") || slug.includes("gag")) {
+          fetchedDesigns = fetchedDesigns.filter((d) =>
+            ["Choking Hazard", "Dig Bick", "Santa", "Christmas", "Free Hugs", "Abduct Me", "Sasquatches", "Dark", "RBF Champion", "Snarky Humans"].some((t) => d.title.includes(t))
           );
         }
       }

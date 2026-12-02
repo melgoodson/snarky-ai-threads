@@ -58,6 +58,7 @@ const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
 const WhiteElephantLanding = lazy(() => import("./pages/WhiteElephantLanding"));
 const CoworkerGiftsLanding = lazy(() => import("./pages/CoworkerGiftsLanding"));
 const AiCustomClothing = lazy(() => import("./pages/AiCustomClothing"));
+const Holidays = lazy(() => import("./pages/Holidays"));
 const ThankYou = lazy(() => import("./pages/ThankYou"));
 
 
@@ -235,6 +236,8 @@ const App = () => (
             <Route path="/deskmats" element={<DeskMatLanding />} />
             <Route path="/category/white-elephant-gifts" element={<WhiteElephantLanding />} />
             <Route path="/category/funny-coworker-gifts" element={<CoworkerGiftsLanding />} />
+            <Route path="/holidays" element={<Holidays />} />
+            <Route path="/holiday" element={<Holidays />} />
             <Route path="/ai-custom-clothing" element={<AiCustomClothing />} />
             <Route path="/category/:categorySlug" element={<CategoryLanding />} />
             <Route path="/thank-you" element={<ThankYou />} />

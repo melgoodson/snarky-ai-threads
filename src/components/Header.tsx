@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/sheet";
 
 const SHOP_CATEGORIES = [
+  { label: "Holidays", to: "/holidays", emoji: "🎄" },
   { label: "Shirts", to: "/shirts", emoji: "👕" },
   { label: "Hoodies", to: "/hoodies", emoji: "🧥" },
   { label: "Desk Mats", to: "/desk-mats", emoji: "🖥️" },
@@ -151,6 +152,13 @@ export const Header = ({ brandAsHeading = true }: HeaderProps = {}) => {
           </div>
         )}
 
+        <Link
+          to="/holidays"
+          className="text-sm font-bold text-primary hover:text-primary/80 transition-colors whitespace-nowrap"
+          onClick={onClose}
+        >
+          🎄 HOLIDAYS
+        </Link>
         <Link
           to={AI_CUSTOM_CLOTHING_PATH}
           className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"

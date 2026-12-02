@@ -85,6 +85,11 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/holidays" className="text-sm text-primary hover:text-primary/80 transition-colors font-semibold">
+                  Holidays 🎄
+                </Link>
+              </li>
+              <li>
                 <Link to="/new-arrivals" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   New Arrivals
                 </Link>

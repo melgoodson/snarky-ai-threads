@@ -7,6 +7,7 @@ import { Sparkles, Gift, ShoppingBag, Heart, Camera, PartyPopper, Users, Baby, S
 
 // SEO-optimized collection structure — 3 main silos
 const SNARKY_COLLECTIONS = [
+  { name: "Holiday & Christmas Drops", slug: "/holidays", emoji: "🎄", description: "Snarky Santa tees, cozy hot cocoa vibes & festive Christmas gifts", keywords: "snarky christmas shirts, holiday graphic tees, funny santa shirt" },
   { name: "Snarky Desk Mats", slug: "/desk-mats", emoji: "🖥️", description: "3mm neoprene desk mats & gaming mouse pads", keywords: "snarky desk mat, custom desk mat, gaming mouse pad" },
   { name: "Snarky T-Shirts", slug: "/shirts", emoji: "👕", description: "Bold, sarcastic tees for people who speak their mind", keywords: "snarky t shirts, sarcastic t-shirt, funny quote shirt" },
   { name: "Snarky Mugs", slug: "/mugs", emoji: "☕", description: "Coffee mugs with attitude — perfect office gifts", keywords: "snarky coffee mug, funny mug gift" },
