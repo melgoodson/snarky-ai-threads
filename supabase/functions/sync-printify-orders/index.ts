@@ -134,6 +134,39 @@ serve(withAllowedOrigin(async (req) => {
                fulfillment_status: mappedFulfillment 
             })
             .eq('id', pOrder.order_id);
+
+          // Fallback customer emails if a Printify webhook was missed
+          if (pOrder.printify_status !== currentStatus) {
+            try {
+              const { data: orderRow } = await supabase
+                .from('orders')
+                .select('id, email')
+                .eq('id', pOrder.order_id)
+                .single();
+
+              if (orderRow?.email) {
+                if (currentStatus === 'shipped') {
+                  await supabase.functions.invoke('send-shipping-notification', {
+                    body: {
+                      email: orderRow.email,
+                      orderId: orderRow.id,
+                      trackingNumber: trackingNumber || pOrder.tracking_number,
+                      trackingUrl: trackingUrl || pOrder.tracking_url,
+                    },
+                  });
+                } else if (currentStatus === 'delivered') {
+                  await supabase.functions.invoke('send-delivery-notification', {
+                    body: {
+                      email: orderRow.email,
+                      orderId: orderRow.id,
+                    },
+                  });
+                }
+              }
+            } catch (emailErr) {
+              console.error(`Failed to send fallback ${currentStatus} email for ${pOrder.order_id}:`, emailErr);
+            }
+          }
             
           results.push({ order: pOrder.order_id, synced: true, new_status: currentStatus });
         } else {

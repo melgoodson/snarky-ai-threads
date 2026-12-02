@@ -123,6 +123,10 @@ serve(async (req) => {
     // Slug-to-product-type mapping for hardcoded pages
     const SLUG_PRODUCT_TYPE: Record<string, string> = {
       'personalization-blanket': 'blanket',
+      'two-dogs-name-tag-shirt': 'shirt',
+      'caution-choking-hazard': 'shirt',
+      'dig-bick-read-wrong': 'shirt',
+      'warning-choking-hazard': 'shirt',
       'rbf-champion': 'shirt',
       'snarky-humans': 'shirt',
       'free-hugs': 'shirt',
@@ -220,17 +224,30 @@ serve(async (req) => {
       console.log(`Found ${catalogVariants.length} total catalog variants`);
 
       // 5. Filter variants to stay under Printify's 100 limit
-      // If we have a size hint, only include variants matching that size
+      // Supports single size ("M") or combined "Color / Size" hints (e.g. "Black / M")
       let enabledVariants = catalogVariants;
       if (sizeHint && catalogVariants.length > 100) {
-        const sizeLower = sizeHint.toLowerCase().trim();
-        const sizeFiltered = catalogVariants.filter((v: any) => {
-          const title = (v.title || '').toLowerCase();
-          return title.split(/[\s\/]+/).some((part: string) => part.trim() === sizeLower);
+        const hintParts = sizeHint
+          .split('/')
+          .map((p) => p.toLowerCase().trim())
+          .filter(Boolean);
+        const exactMatch = catalogVariants.filter((v: any) => {
+          const titleParts = (v.title || '').toLowerCase().split('/').map((p: string) => p.trim());
+          return hintParts.every((hp) => titleParts.includes(hp));
         });
-        if (sizeFiltered.length > 0) {
-          enabledVariants = sizeFiltered;
-          console.log(`Filtered to ${enabledVariants.length} variants matching size "${sizeHint}"`);
+        if (exactMatch.length > 0) {
+          enabledVariants = exactMatch;
+          console.log(`Filtered to ${enabledVariants.length} variants matching "${sizeHint}"`);
+        } else {
+          const lastHint = hintParts[hintParts.length - 1] || sizeHint.toLowerCase().trim();
+          const sizeFiltered = catalogVariants.filter((v: any) => {
+            const title = (v.title || '').toLowerCase();
+            return title.split(/[\s\/]+/).some((part: string) => part.trim() === lastHint);
+          });
+          if (sizeFiltered.length > 0) {
+            enabledVariants = sizeFiltered;
+            console.log(`Filtered to ${enabledVariants.length} variants matching size "${lastHint}"`);
+          }
         }
       }
       // Final cap at 100 variants
@@ -355,20 +372,32 @@ serve(async (req) => {
         }
 
         if (catalogVariants && catalogVariants.length > 0) {
-          // Match size string against variant titles
-          const sizeLower = variantId.toLowerCase().trim();
-          const sizeMatch = catalogVariants.find((v: any) => {
-            const title = (v.title || '').toLowerCase();
-            return title.split(/[\s\/]+/).some((part: string) => part.trim() === sizeLower);
+          // Match combined "Color / Size" (e.g. "Black / M") first, then fall back to size-only match
+          const hintParts = variantId
+            .split('/')
+            .map((p: string) => p.toLowerCase().trim())
+            .filter(Boolean);
+
+          const fullMatch = catalogVariants.find((v: any) => {
+            const titleParts = (v.title || '').toLowerCase().split('/').map((p: string) => p.trim());
+            return hintParts.length > 0 && hintParts.every((hp: string) => titleParts.includes(hp));
           });
+
+          const lastHint = hintParts[hintParts.length - 1] || variantId.toLowerCase().trim();
+          const sizeMatch =
+            fullMatch ||
+            catalogVariants.find((v: any) => {
+              const title = (v.title || '').toLowerCase();
+              return title.split(/[\s\/]+/).some((part: string) => part.trim() === lastHint);
+            });
 
           if (sizeMatch) {
             variantId = String(sizeMatch.id);
-            console.log(`Resolved size "${item.variant_id}" → variant ID: ${variantId} (${sizeMatch.title})`);
+            console.log(`Resolved variant "${item.variant_id}" → variant ID: ${variantId} (${sizeMatch.title})`);
           } else {
             // Fallback: first variant
             variantId = String(catalogVariants[0].id);
-            console.log(`Size "${item.variant_id}" not found, using first variant: ${variantId}`);
+            console.log(`Variant "${item.variant_id}" not found, using first variant: ${variantId}`);
           }
         }
 
@@ -523,13 +552,37 @@ serve(async (req) => {
     const printifyOrder = await createOrderResponse.json();
     console.log('Printify order created:', printifyOrder);
 
+    // Automatically submit order to Printify production so it doesn't sit in "on-hold"
+    let finalPrintifyStatus = printifyOrder.status || 'pending';
+    try {
+      const prodRes = await fetch(
+        `https://api.printify.com/v1/shops/${shopId}/orders/${printifyOrder.id}/send_to_production.json`,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${printifyApiToken}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+      if (prodRes.ok) {
+        finalPrintifyStatus = 'in-production';
+        console.log(`Order ${printifyOrder.id} sent to Printify production`);
+      } else {
+        const prodErr = await prodRes.text();
+        console.warn(`send_to_production returned ${prodRes.status} for ${printifyOrder.id}: ${prodErr}`);
+      }
+    } catch (prodError) {
+      console.warn(`send_to_production request failed for ${printifyOrder.id}:`, prodError);
+    }
+
     // Store Printify order mapping
     const { error: mappingError } = await supabase
       .from('printify_orders')
       .insert({
         order_id: orderId,
         printify_order_id: printifyOrder.id,
-        printify_status: printifyOrder.status,
+        printify_status: finalPrintifyStatus,
       });
 
     if (mappingError) {

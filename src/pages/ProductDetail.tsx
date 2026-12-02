@@ -34,6 +34,7 @@ interface ProductData {
   price: number;
   originalPrice: number;
   image: string;
+  designImageUrl?: string;
   images: string[];
   imageAlts?: string[];
   seoTitle?: string;
@@ -538,6 +539,7 @@ Store: Keep in a cool, dry place away from direct sunlight to maintain color and
     price: 15.69,
     originalPrice: 35.69,
     image: "/images/designs/1.jpeg",
+    designImageUrl: "/images/designs/caution-choking-hazard-art.png",
     images: [
       "/images/designs/1.jpeg",
       "/images/designs/10.jpeg",
@@ -590,6 +592,7 @@ Why you'll love it:
     price: 15.69,
     originalPrice: 35.69,
     image: "/images/designs/3.jpeg",
+    designImageUrl: "/images/designs/dig-bick-read-wrong-art.png",
     images: [
       "/images/designs/3.jpeg",
       "/images/designs/5.jpeg",
@@ -642,6 +645,7 @@ Why you'll love it:
     price: 15.69,
     originalPrice: 35.69,
     image: "/images/designs/2.jpeg",
+    designImageUrl: "/images/designs/warning-choking-hazard-art.png",
     images: [
       "/images/designs/2.jpeg",
       "/images/designs/9.jpeg",
@@ -706,6 +710,7 @@ Why you'll love it:
     seoDescription:
       "A red-and-cream name tag and vintage lettering give Dad's naming story a front-row seat on this black heavyweight tee.",
     image: "/images/designs/two-dogs-combined-front-model.png",
+    designImageUrl: "/images/designs/two-dogs-combined-front-artwork.png",
     images: [
       "/images/designs/two-dogs-combined-front-model.png",
       "/images/designs/two-dogs-combined-front-flatlay.png",
@@ -802,14 +807,17 @@ const ProductDetail = () => {
 
   const handleAddToCart = () => {
     const colorSuffix = selectedColor ? `${selectedColor} / ` : "";
+    const resolvedVariantLabel = `${colorSuffix}${selectedSize}`;
     addItem({
       productId: id!,
       title: product.title,
       price: activePrice,
-      size: `${colorSuffix}${selectedSize}`,
+      size: resolvedVariantLabel,
       image: product.image,
+      productImageUrl: product.image,
+      designImageUrl: product.designImageUrl || product.image,
       printifyProductId: id,
-      variantId: `${colorSuffix}${selectedSize}`,
+      variantId: resolvedVariantLabel,
     });
   };
 

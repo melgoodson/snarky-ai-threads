@@ -463,6 +463,47 @@ const Checkout = () => {
         headers['Authorization'] = `Bearer ${session.access_token}`;
       }
 
+      // Apply Buy 3, Get 1 Free discount directly to Stripe Checkout line items
+      // by splitting out the lowest-priced free unit(s) at $0.00 so Stripe matches effectiveTotal to the exact cent
+      let stripeCartItems: CheckoutItem[] = checkoutItems;
+      if (freeItemsCount > 0 && !appliedCoupon) {
+        let remainingFree = freeItemsCount;
+        const sortedIndices = checkoutItems
+          .map((item, index) => ({ index, price: Number(item.price) || 0 }))
+          .sort((a, b) => a.price - b.price)
+          .map((entry) => entry.index);
+
+        const freeCountsByIndex = new Map<number, number>();
+        for (const idx of sortedIndices) {
+          if (remainingFree <= 0) break;
+          const qty = checkoutItems[idx].quantity;
+          const takeFree = Math.min(qty, remainingFree);
+          if (takeFree > 0) {
+            freeCountsByIndex.set(idx, takeFree);
+            remainingFree -= takeFree;
+          }
+        }
+
+        const expanded: CheckoutItem[] = [];
+        checkoutItems.forEach((item, idx) => {
+          const freeQty = freeCountsByIndex.get(idx) || 0;
+          const paidQty = item.quantity - freeQty;
+          if (paidQty > 0) {
+            expanded.push({ ...item, quantity: paidQty });
+          }
+          if (freeQty > 0) {
+            expanded.push({
+              ...item,
+              id: `${item.id}-b3g1-free`,
+              title: `${item.title} [FREE — Buy 3, Get 1 Free]`,
+              price: 0,
+              quantity: freeQty,
+            });
+          }
+        });
+        stripeCartItems = expanded;
+      }
+
       // Create Stripe checkout session via direct functions URL
       const response = await fetch(
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-checkout`,
@@ -470,7 +511,7 @@ const Checkout = () => {
           method: 'POST',
           headers,
           body: JSON.stringify({
-            cartItems: checkoutItems,
+            cartItems: stripeCartItems,
             shippingAddress: formData,
             guestEmail: formData.email,
             couponCode: appliedCoupon || undefined,
