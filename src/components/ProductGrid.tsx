@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, Shirt, Palette, Sparkles, Flame, Calendar, Gift } from "lucide-react";
 import { resolveDesignImage } from "@/lib/resolveDesignImage";
 import { HIDDEN_DESIGN_PATTERNS, isHiddenDesign } from "@/lib/designConstants";
+import { HOLIDAY_DESIGNS } from "@/pages/Holidays";
 
 // Curated 2-Row (8-item) Featured Apparel Showcase with paired lifestyle & design art views
 const FEATURED_APPAREL_ITEMS = [
@@ -292,10 +293,29 @@ interface ProductGridProps {
   section?: "both" | "featured-hero" | "all-only";
 }
 
+const isHolidaySeason = () => {
+  const month = new Date().getMonth();
+  return month === 11 || month === 0; // December & January
+};
+
+// Top 8 Holiday Drops (6 Christmas + 2 New Year's 2027) for a balanced 4×2 desktop hero grid
+const HERO_HOLIDAY_ITEMS = [
+  HOLIDAY_DESIGNS[0],
+  HOLIDAY_DESIGNS[1],
+  HOLIDAY_DESIGNS[2],
+  HOLIDAY_DESIGNS[3],
+  HOLIDAY_DESIGNS[4],
+  HOLIDAY_DESIGNS[5],
+  HOLIDAY_DESIGNS[7],
+  HOLIDAY_DESIGNS[9],
+].filter(Boolean);
+
 export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps) => {
   const [designs, setDesigns] = useState<Design[]>([]);
   const [loading, setLoading] = useState(true);
-  const [heroTab, setHeroTab] = useState<"apparel" | "seasonal">("apparel");
+  const [heroTab, setHeroTab] = useState<"holiday" | "apparel" | "seasonal">(
+    isHolidaySeason() ? "holiday" : "apparel"
+  );
   const [showOnShirt, setShowOnShirt] = useState(false);
   const navigate = useNavigate();
 
@@ -456,7 +476,10 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
                   BUY 3, GET 1 FREE
                 </span>
                 <span className="text-xs font-bold text-muted-foreground">
-                  Sale Tees from <strong className="text-foreground">$15.69</strong> <span className="line-through opacity-75">$35.69</span> • Hover any card to view paired mockup
+                  Sale Tees from <strong className="text-foreground">$15.69</strong> <span className="line-through opacity-75">$35.69</span> •{" "}
+                  {heroTab === "holiday"
+                    ? "Christmas & New Year's 2026–2027 Drops on Tees, Hoodies & Mugs"
+                    : "Hover any card to view paired mockup"}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-none">
@@ -471,22 +494,34 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
               </h1>
             </div>
 
-            {/* Right Controls: Seasonal toggle (when scheduled) + Quick Category Links */}
+            {/* Right Controls: Holiday vs Best Sellers toggle + Quick Category Links */}
             <div className="flex flex-wrap items-center gap-2">
-              {scheduledDesigns.length > 0 && (
-                <div className="inline-flex items-center rounded-lg border border-border bg-card p-1">
-                  <button
-                    type="button"
-                    onClick={() => setHeroTab("apparel")}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
-                      heroTab === "apparel"
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <Flame className="h-3.5 w-3.5" />
-                    Featured Apparel
-                  </button>
+              <div className="inline-flex items-center rounded-lg border border-border bg-card p-1">
+                <button
+                  type="button"
+                  onClick={() => setHeroTab("holiday")}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                    heroTab === "holiday"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Gift className="h-3.5 w-3.5" />
+                  Holiday Drops ({HOLIDAY_DESIGNS.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroTab("apparel")}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                    heroTab === "apparel"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Flame className="h-3.5 w-3.5" />
+                  Best Sellers
+                </button>
+                {scheduledDesigns.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setHeroTab("seasonal")}
@@ -497,11 +532,19 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
                     }`}
                   >
                     <Calendar className="h-3.5 w-3.5" />
-                    Seasonal Drops ({scheduledDesigns.length})
+                    Seasonal ({scheduledDesigns.length})
                   </button>
-                </div>
-              )}
+                )}
+              </div>
 
+              <Button
+                variant="outline"
+                size="sm"
+                className="font-bold h-8 text-xs"
+                onClick={() => navigate("/holidays")}
+              >
+                🎄 All Holidays
+              </Button>
               <Button
                 variant="outline"
                 size="sm"
@@ -531,7 +574,25 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
           </div>
 
           {/* 2 Rows of Clothing (8 items = 4 cols × 2 rows on desktop) */}
-          {heroTab === "apparel" ? (
+          {heroTab === "holiday" ? (
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+              {HERO_HOLIDAY_ITEMS.map((design, idx) => (
+                <ProductCard
+                  key={design.id}
+                  id={design.id}
+                  title={design.title}
+                  price={design.price}
+                  originalPrice={design.originalPrice}
+                  priceLabel="From"
+                  image={design.image_url}
+                  category={design.category}
+                  badge={design.badge}
+                  href={`/designs/${design.id}`}
+                  priority={idx < 4}
+                />
+              ))}
+            </div>
+          ) : heroTab === "apparel" ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {FEATURED_APPAREL_ITEMS.map((item, idx) => (
                 <ProductCard
@@ -587,15 +648,23 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
                 </span>
               ))}
             </div>
-            <div className="flex items-center gap-3 w-full sm:w-auto justify-center">
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-center">
               <Button
                 variant="hero"
+                size="sm"
+                className="group font-bold"
+                onClick={() => navigate("/holidays")}
+              >
+                Shop All {HOLIDAY_DESIGNS.length} Holiday Drops
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button
+                variant="outline"
                 size="sm"
                 className="group font-bold"
                 onClick={() => navigate("/designs")}
               >
                 Browse All Designs
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
             </div>
           </div>
