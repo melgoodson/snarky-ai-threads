@@ -12,6 +12,7 @@ import snarkyHumans from "@/assets/snarky-humans.png";
 import freeHugs from "@/assets/free-hugs.png";
 
 const FEATURED_SHIRTS = [
+    { id: "two-dogs-name-tag-shirt", title: "Two Dogs Name Tag Shirt — Heavyweight Tee", price: 15.69, originalPrice: 35.69, image: "/images/designs/two-dogs-combined-front-model.png", hoverImage: "/images/designs/two-dogs-combined-front-flatlay.png", category: "NEW DROP • ADULT HUMOR" },
     { id: "caution-choking-hazard", title: "Caution: Choking Hazard", price: 15.69, originalPrice: 35.69, image: "/images/designs/1.jpeg", hoverImage: "/images/designs/7.jpeg", category: "NEW DROP • B3G1 FREE" },
     { id: "dig-bick-read-wrong", title: "I Got a Dig Bick", price: 15.69, originalPrice: 35.69, image: "/images/designs/5.jpeg", hoverImage: "/images/designs/6.jpeg", category: "NEW DROP • B3G1 FREE" },
     { id: "warning-choking-hazard", title: "Warning: Choking Hazard", price: 15.69, originalPrice: 35.69, image: "/images/designs/2.jpeg", hoverImage: "/images/designs/4.jpeg", category: "NEW DROP • B3G1 FREE" },
@@ -21,11 +22,11 @@ const FEATURED_SHIRTS = [
 ];
 
 const HERO_IMAGES = [
+    "/images/designs/two-dogs-combined-front-model.png",
+    "/images/designs/two-dogs-combined-front-flatlay.png",
     "/images/designs/1.jpeg",
     "/images/designs/5.jpeg",
     "/images/designs/2.jpeg",
-    "/images/carousel/shirt-hero-new-1.jpg",
-    "/images/carousel/shirt-hero-new-2.jpg",
 ];
 
 const ShirtLanding = () => {

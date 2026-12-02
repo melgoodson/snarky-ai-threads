@@ -12,6 +12,17 @@ import { HOLIDAY_DESIGNS } from "@/pages/Holidays";
 // Curated 2-Row (8-item) Featured Apparel Showcase with paired lifestyle & design art views
 const FEATURED_APPAREL_ITEMS = [
   {
+    id: "two-dogs-name-tag-shirt",
+    title: "Two Dogs Name Tag Shirt — Heavyweight Tee",
+    price: 15.69,
+    originalPrice: 35.69,
+    image: "/images/designs/two-dogs-combined-front-model.png",
+    hoverImage: "/images/designs/two-dogs-combined-front-flatlay.png",
+    category: "NEW DROP • ADULT HUMOR",
+    badge: "🔥 NEW DROP",
+    href: "/product/two-dogs-name-tag-shirt",
+  },
+  {
     id: "caution-choking-hazard",
     title: "Caution: Choking Hazard — Heavyweight Tee",
     price: 15.69,
@@ -86,21 +97,19 @@ const FEATURED_APPAREL_ITEMS = [
     category: "DARK HUMOR TEE",
     href: "/product/free-hugs",
   },
-  {
-    id: "abduct-me",
-    title: "Abduct Me — I'm Done With Humans Tee",
-    price: 21.69,
-    originalPrice: 41.69,
-    image: "/images/carousel/abduct-me-2.png",
-    hoverImage: "/images/carousel/abduct-me-1.png",
-    category: "ALIEN HUMOR TEE",
-    badge: "GIFT PICK",
-    href: "/product/abduct-me",
-  },
 ];
 
 // Latest paired tee designs also surfaced at the top of All Designs (standalone design art)
 const LATEST_PAIRED_DESIGNS: Design[] = [
+  {
+    id: "two-dogs-name-tag-shirt",
+    title: "Two Dogs Name Tag Shirt — Heavyweight Tee",
+    description: "Dad saw something. The name stuck. A red-and-cream name tag and vintage lettering share the front of this black Gildan® 5000 heavyweight crewneck.",
+    image_url: "/images/designs/two-dogs-combined-front-model.png",
+    hover_image_url: "/images/designs/two-dogs-combined-front-flatlay.png",
+    href: "/product/two-dogs-name-tag-shirt",
+    badge: "🔥 NEW DROP",
+  },
   {
     id: "caution-choking-hazard",
     title: "Caution: Choking Hazard — Heavyweight Tee",

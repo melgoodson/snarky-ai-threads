@@ -688,7 +688,7 @@ Why you'll love it:
   },
   "two-dogs-name-tag-shirt": {
     title: "Two Dogs Name Tag Shirt — Heavyweight Tee",
-    subtitle: "Vintage Front Setup & Retro Name Tag Graphic • S–5XL",
+    subtitle: "A name tag and a story only Dad could tell.",
     category: "NEW DROP • ADULT HUMOR",
     price: 15.69,
     originalPrice: 35.69,
@@ -702,36 +702,31 @@ Why you'll love it:
       "4XL": 19.69,
       "5XL": 19.69,
     },
-    isDraft: true,
-    seoTitle: "Two Dogs Name Tag Shirt — Heavyweight Graphic Tee | Snarky Humans",
+    seoTitle: "Two Dogs Name Tag Shirt — Heavyweight Tee | Snarky Humans",
     seoDescription:
-      "Shop the viral Two Dogs Name Tag Heavyweight Tee from Snarky Humans. Vintage distressed front setup and retro badge print on Gildan 5000 cotton, sizes S–5XL.",
-    image: "/images/designs/two-dogs-combined-mockup-front-model.png",
+      "A red-and-cream name tag and vintage lettering give Dad's naming story a front-row seat on this black heavyweight tee.",
+    image: "/images/designs/two-dogs-combined-front-model.png",
     images: [
-      "/images/designs/two-dogs-combined-mockup-front-model.png",
-      "/images/designs/two-dogs-combined-mockup-front-flatlay.png",
-      "/images/designs/two-dogs-combined-art-dark.png",
+      "/images/designs/two-dogs-combined-front-model.png",
+      "/images/designs/two-dogs-combined-front-flatlay.png",
     ],
     imageAlts: [
-      "Male studio model wearing black Two Dogs Name Tag Shirt heavyweight crewneck tee with vintage chest typography and red name tag badge",
-      "Flat-lay black heavyweight crewneck t-shirt featuring vintage distressed setup lettering above a red and cream name tag graphic",
-      "Close-up of vintage distressed front setup typography and retro red and cream name tag graphic on dark charcoal background",
+      "Model wearing the black Two Dogs Name Tag Shirt with a red name tag and vintage cream lettering on the front.",
+      "Flat-lay of the black Two Dogs Name Tag Shirt showing the name tag and Dad's explanation on the front.",
     ],
     productType: "shirt",
     availableColors: [
       { name: "Black", hex: "#000000" },
-      { name: "Dark Heather", hex: "#4A4A4A" },
-      { name: "Navy", hex: "#1B1F3B" },
     ],
     material:
-      "Solid colors (including Black) are 100% preshrunk cotton (5.3 oz/yd² / 180 g/m², Gildan® 5000); heather variants contain a cotton/polyester blend. Seamless double-needle collar, taped neck & shoulders. Single-sided front DTG print made to order via Printify.",
-    description: `Some names come from cherished family traditions. Others happen because your dad looked out the wrong window at the exact wrong moment. Set in distressed vintage screenprint lettering over a retro name-tag badge, the entire setup-to-punchline gag lands front and center before anyone has to ask.
+      "Black Gildan® 5000 heavyweight crewneck made from 5.3 oz/yd² 100% preshrunk cotton. Classic unisex fit with seamless double-needle collar, taped neck & shoulders, and crisp front DTG print.",
+    description: `Dad saw something. The name stuck. A red-and-cream name tag and vintage lettering share the front of this black Gildan® 5000 heavyweight crewneck. The classic unisex tee is made from 5.3 oz/yd² preshrunk cotton.
 
-• Single-Sided Front DTG Print: High-contrast vintage ink finish across the chest on heavyweight Gildan® 5000 cotton (5.3 oz/yd² / 180 g/m²)
-• Built to Hold Shape: Seamless double-needle collar, taped neck & shoulders, double-needle sleeve and bottom hems
-• Material Truth Note: Solid colors (including Black) are 100% preshrunk cotton; heather variants contain a cotton/polyester blend. Made to order via Printify.
-• Eligible for our storewide Buy 3, Get 1 FREE promotion`,
-    fit: `Relaxed, true-to-size unisex fit (S–5XL). Size up for an oversized streetwear look.`,
+• Red-and-cream name tag and distressed lettering on the front.
+• Black heavyweight cotton.
+• Classic unisex crewneck.
+• Eligible for our storewide Buy 3, Get 1 FREE promotion.`,
+    fit: `Classic unisex crewneck fit (S–5XL). True to size; size up for a relaxed oversized look.`,
     care: `Machine wash cold, inside-out with similar colors. Tumble dry low or hang dry. Do not iron directly on the graphic.`,
     sizeChart: {
       cm: [

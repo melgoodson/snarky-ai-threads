@@ -608,6 +608,36 @@ const SEO_ROUTES = [
       }
     ],
     "body": "<h1>Snarky Holidays: Christmas &amp; New Year's Collection — Funny Santa Tees, Cozy Hoodies &amp; NYE Gifts</h1>\n    <p>Celebrate the holiday season without the boring generic sweaters. The Snarky Humans Holidays Collection brings together bold, sarcastic Santa artwork, cozy hot-cocoa Christmas vibes, and glamorous New Year's 2026–2027 party drops—each available on heavyweight 5.3 oz preshrunk cotton tees, plush fleece hoodies, 11oz and 15oz ceramic coffee mugs, matte hardcover journals, canvas tote bags, and holiday gifts.</p>\n    <h2>Featured Christmas &amp; New Year's Designs</h2>\n    <ul>\n      <li><a href=\"/designs/50d629ae-8be9-4840-a8d4-73f3e32e1922\">Dear Santa, Just Don't Bring Stupid People</a>: Cool Santa in sunglasses holding a Ho Ho Nope mug with a crossed-out wish list for people fueled by coffee, sarcasm, and holiday snacks.</li>\n      <li><a href=\"/designs/67fb1012-7e34-4fba-937d-27207165165e\">Snarky Christmas — Dear Santa... Define Naughty</a>: Rock-on Santa wrapped in Christmas lights with a Not a Morning Person cocoa mug and unapologetic holiday attitude.</li>\n      <li><a href=\"/designs/4b84d998-d78e-4ffd-9a17-695400245b4b\">Hot Cocoa, Fuzzy Socks &amp; Christmas Vibes</a>: Festive snowflake cocoa mug piled with marshmallows and candy cane, plaid scarf, fuzzy red socks, cookies, and gifts.</li>\n      <li><a href=\"/designs/abad305f-2bd8-40a3-b8a0-7fa06b62bff7\">Merry Christmas — Joy, Love, Peace &amp; Good Vibes</a>: Winking Santa giving a thumbs up with a Merry Christmas cocoa mug beside a glowing North Pole signpost.</li>\n      <li><a href=\"/designs/eac11d9e-43ac-4c23-b36f-cb88fbaf142d\">Just a Christmas Girl — Making Memories &amp; Spreading Joy</a>: Cozy holiday illustration featuring a chunky red knit sweater, fuzzy socks, and Merry &amp; Bright cocoa mug.</li>\n      <li><a href=\"/designs/b1d52273-c359-411e-9e42-ace988e97066\">It's the Most Wonderful Time of the Year — Cozy Snowman</a>: Cheerful snowman in a Santa hat and plaid scarf holding hot cocoa beside presents and Christmas cheer signage.</li>\n      <li><a href=\"/designs/140c70f6-c1d4-41cb-9333-4a2f1e5611cf\">Happy New Year 2026 — Champagne &amp; Fireworks</a>: Gold and silver glitter celebration artwork featuring popping champagne, clinking flutes, fireworks, top hat, midnight clock, and 2026 calendar.</li>\n      <li><a href=\"/designs/b7d46178-0b1e-49d7-9d11-89914e05084e\">Goodbye 2026, Hello 2027 — Bigger Goals, Less BS</a>: Gold-and-black New Year graphic with a steaming coffee mug, golden hourglass, and More Peace / Less Drama checklist.</li>\n      <li><a href=\"/designs/8abc7c74-2132-4bbb-8c4b-5b3e1a4ee065\">New Year 2027 — New Chapter. Same Me. Just Better.</a>: Foil balloon 2027 numbers with gold disco ball, champagne flute, skyline-fireworks sunglasses, and bold New Year lettering.</li>\n      <li><a href=\"/designs/71b18428-cebb-4d94-8f5d-20fe4eff689d\">New Year 2027 Cat — Same Me. Bigger Dreams. Less Drama.</a>: Chill cat in a glitter 2027 top hat and fireworks sunglasses lounging with a champagne flute.</li>\n    </ul>\n    <h2>Storewide Buy 3, Get 1 FREE Holiday Savings &amp; Fast US Fulfillment</h2>\n    <p>Mix and match any four items across our <a href=\"/holidays\">Holiday Collection</a>, <a href=\"/shirts\">Funny Graphic Tees</a>, <a href=\"/hoodies\">Snarky Hoodies</a>, <a href=\"/mugs\">Sarcastic Coffee Mugs</a>, <a href=\"/journals\">Custom Hardcover Journals</a>, and <a href=\"/category/white-elephant-gifts\">White Elephant Gifts</a>—the fourth item is automatically free in your cart. Every order is printed on demand in the USA and ships within 3 to 7 business days, with free standard US shipping on orders over $50.</p>"
+  },
+  {
+    "path": "/product/two-dogs-name-tag-shirt",
+    "title": "Two Dogs Name Tag Shirt — Heavyweight Tee | Snarky Humans",
+    "desc": "A red-and-cream name tag and vintage lettering give Dad's naming story a front-row seat on this black heavyweight tee.",
+    "canonical": "https://www.snarkyhumans.com/product/two-dogs-name-tag-shirt",
+    "schemas": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Two Dogs Name Tag Shirt — Heavyweight Tee",
+        "image": [
+          "https://www.snarkyhumans.com/images/designs/two-dogs-combined-front-model.png",
+          "https://www.snarkyhumans.com/images/designs/two-dogs-combined-front-flatlay.png"
+        ],
+        "description": "Dad saw something. The name stuck. A red-and-cream name tag and vintage lettering share the front of this black Gildan 5000 heavyweight crewneck.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Snarky Humans"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.snarkyhumans.com/product/two-dogs-name-tag-shirt",
+          "priceCurrency": "USD",
+          "price": "15.69",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ],
+    "body": "<h1>Two Dogs Name Tag Shirt — Heavyweight Tee</h1>\n    <p>Dad saw something. The name stuck. A red-and-cream name tag and vintage lettering share the front of this black Gildan 5000 heavyweight crewneck. The classic unisex tee is made from 5.3 oz/yd² preshrunk cotton.</p>\n    <h2>Front-Print Vintage Design &amp; Heavyweight Construction</h2>\n    <ul>\n      <li><strong>Combined Front Artwork:</strong> Red-and-cream name tag at the left chest paired with distressed vintage cream lettering centered below on the front.</li>\n      <li><strong>Black Heavyweight Cotton:</strong> Built on the proven Gildan 5000 5.3 oz/yd² 100% preshrunk cotton body with seamless double-needle collar and taped neck and shoulders.</li>\n      <li><strong>Classic Unisex Crewneck (S–5XL):</strong> True-to-size fit in Black starting at $15.69 (compare at $35.69), with 2XL–3XL at $17.69 and 4XL–5XL at $19.69.</li>\n    </ul>\n    <h2>Storewide Buy 3, Get 1 Free Savings &amp; Fast US Fulfillment</h2>\n    <p>Mix and match any four items across our <a href=\"/shirts\">Snarky Graphic Tees</a>, <a href=\"/hoodies\">Cozy Fleece Hoodies</a>, <a href=\"/mugs\">Sarcastic Coffee Mugs</a>, <a href=\"/holidays\">Holiday Collection</a>, and <a href=\"/category/gag-gifts\">Gag Gifts</a>—your fourth item is automatically free in the cart. Printed on demand in the USA and shipped in 3 to 7 business days with free standard US shipping on orders over $50.</p>"
   }
 ];
 
