@@ -38,7 +38,7 @@ serve(withAllowedOrigin(async (req) => {
       }
     }
 
-    const { cartItems, shippingAddress, guestEmail, couponCode, discountAlreadyApplied } = await req.json();
+    const { cartItems, shippingAddress, guestEmail, couponCode } = await req.json();
 
     // Use authenticated email or fall back to guest email from form
     const email = userEmail || guestEmail;
@@ -52,39 +52,8 @@ serve(withAllowedOrigin(async (req) => {
 
     console.log("Checkout email:", email, "| User ID:", userId || "GUEST");
 
-    // Calculate subtotal and automatic promotional discount (BFCM 25% Off Sitewide vs. Storewide Buy 3, Get 1 Free — best offer applied automatically, non-stacking)
-    const unitPrices: number[] = [];
-    for (const item of cartItems) {
-      const p = Number(item.price) || 0;
-      const q = Math.max(1, Number(item.quantity) || 1);
-      for (let i = 0; i < q; i++) {
-        unitPrices.push(p);
-      }
-    }
-    unitPrices.sort((a, b) => a - b);
-    const subtotalAmount = Number(unitPrices.reduce((sum, p) => sum + p, 0).toFixed(2));
-    const freeItemsCount = Math.floor(unitPrices.length / 4);
-    const rawBogoDiscount = Number(
-      unitPrices.slice(0, freeItemsCount).reduce((sum, p) => sum + p, 0).toFixed(2)
-    );
-
-    // BFCM 25% Off Sitewide technical expiration: Dec 1, 2026 at 12:00 a.m. America/Los_Angeles (2026-12-01T08:00:00.000Z)
-    const BFCM_EXPIRATION_UTC_MS = Date.UTC(2026, 11, 1, 8, 0, 0, 0);
-    const bfcmActive = Date.now() < BFCM_EXPIRATION_UTC_MS;
-    const bfcm25Discount = bfcmActive ? Number((subtotalAmount * 0.25).toFixed(2)) : 0;
-
-    const promoDiscount = discountAlreadyApplied ? 0 : Math.max(bfcm25Discount, rawBogoDiscount);
-    const activePromoLabel =
-      discountAlreadyApplied
-        ? null
-        : bfcmActive && bfcm25Discount >= rawBogoDiscount
-        ? "Cyber Monday 25% Off Sitewide"
-        : rawBogoDiscount > 0
-        ? "Buy 3, Get 1 Free"
-        : null;
-
-    let totalAmount = Number(Math.max(0, subtotalAmount - promoDiscount).toFixed(2));
-    const discountRatio = subtotalAmount > 0 ? totalAmount / subtotalAmount : 1;
+    // Calculate total
+    let totalAmount = cartItems.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
 
     const isTestPurchase = couponCode?.trim().toUpperCase() === "TESTPURCHASE";
     if (isTestPurchase) {
@@ -209,17 +178,15 @@ serve(withAllowedOrigin(async (req) => {
       }];
     } else {
       lineItems = cartItems.map((item: any) => {
-        const rawUnitCents = Math.round((Number(item.price) || 0) * 100);
-        const discountedUnitCents = Math.max(1, Math.round(rawUnitCents * discountRatio));
-        const promoSuffix = activePromoLabel ? ` (${activePromoLabel})` : "";
+        const unitAmount = Math.round((Number(item.price) || 0) * 100); // Stripe expects cents
 
         return {
           price_data: {
             currency: "usd",
             product_data: {
-              name: `${item.title || "Custom Product"}${promoSuffix}`,
+              name: item.title || "Custom Product",
             },
-            unit_amount: discountedUnitCents,
+            unit_amount: unitAmount,
           },
           quantity: item.quantity,
         };
