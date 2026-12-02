@@ -12,7 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useTikTokTracking } from '@/hooks/useTikTokTracking';
 import { toast } from 'sonner';
 import { z } from 'zod';
-import { getOverlayStyle, getSimpleHash } from '@/lib/variantUtils';
+import { getBlankMockup, getOverlayStyle, getSimpleHash } from '@/lib/variantUtils';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -746,29 +746,33 @@ const Checkout = () => {
                   const hash = item.designImageUrl ? getSimpleHash(item.designImageUrl) : '';
                   const sessionMockup = hash ? (sessionStorage.getItem(`custom_mockup_${hash}`) || '') : '';
                   const mockupSrc = sessionMockup || item.mockupUrl || legacyDesignData?.mockupUrl;
-                  const productPreviewSrc = item.productImageUrl || legacyDesignData?.productImageUrl;
+                  const rawProductPreviewSrc = item.productImageUrl || legacyDesignData?.productImageUrl;
+                  const productPreviewSrc = rawProductPreviewSrc
+                    ? getBlankMockup(rawProductPreviewSrc, item.title) || rawProductPreviewSrc
+                    : '';
                   const designPreviewSrc = item.designImageUrl;
+                  const isPngDesign = Boolean(designPreviewSrc && designPreviewSrc.toLowerCase().includes('.png'));
                   const hasFallbackPreview = !mockupSrc && productPreviewSrc && designPreviewSrc;
 
                   return (
                     <div key={item.id} className="space-y-3">
                       {/* AI Mockup Preview */}
                       {mockupSrc ? (
-                        <div className="rounded-lg overflow-hidden border border-border bg-muted">
+                        <div className="rounded-lg overflow-hidden border border-border bg-white">
                           <img
                             src={mockupSrc}
                             alt={`${item.title} mockup preview`}
                             className="w-full h-auto object-contain"
                           />
-                          <p className="text-xs text-muted-foreground text-center py-1">Product Preview</p>
+                          <p className="text-xs text-muted-foreground text-center py-1 bg-muted">Product Preview</p>
                         </div>
                       ) : hasFallbackPreview && (
-                        <div className="rounded-lg overflow-hidden border border-border bg-muted">
-                          <div className="relative aspect-square">
+                        <div className="rounded-lg overflow-hidden border border-border bg-white">
+                          <div className="relative aspect-square bg-white">
                             <img
                               src={productPreviewSrc}
                               alt={`${item.title} base product`}
-                              className="h-full w-full object-cover"
+                              className="h-full w-full object-contain"
                             />
                             {(() => {
                               const overlay = getOverlayStyle(item.title, 'large');
@@ -777,21 +781,23 @@ const Checkout = () => {
                                   <img
                                     src={designPreviewSrc}
                                     alt={`${item.title} custom design`}
-                                    className={`${overlay.imageClass} opacity-90`}
-                                    style={{ filter: "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))", mixBlendMode: "multiply" }}
+                                    className={`${overlay.imageClass}`}
+                                    style={{
+                                      filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.12))",
+                                      mixBlendMode: isPngDesign ? "normal" : "multiply",
+                                      opacity: isPngDesign ? 0.96 : 0.92,
+                                    }}
                                   />
                                 </div>
                               );
                             })()}
                           </div>
-                          <p className="text-xs text-muted-foreground text-center py-1">Product Preview</p>
+                          <p className="text-xs text-muted-foreground text-center py-1 bg-muted">Product Preview</p>
                         </div>
                       )}
                       {/* Item details */}
                       <div className="flex gap-4">
                         {(() => {
-                          const hash = item.designImageUrl ? getSimpleHash(item.designImageUrl) : '';
-                          const sessionMockup = hash ? (sessionStorage.getItem(`custom_mockup_${hash}`) || '') : '';
                           const activeMockup = sessionMockup || item.mockupUrl;
 
                           if (activeMockup) {
@@ -799,25 +805,29 @@ const Checkout = () => {
                               <img
                                 src={activeMockup}
                                 alt={item.title}
-                                className="w-16 h-16 object-cover rounded border border-border/50 flex-shrink-0"
+                                className="w-16 h-16 object-contain bg-white rounded border border-border/50 flex-shrink-0"
                               />
                             );
                           }
-                          if (item.productImageUrl && item.designImageUrl) {
+                          if (productPreviewSrc && item.designImageUrl) {
                             const overlay = getOverlayStyle(item.title, 'small');
                             return (
-                              <div className="w-16 h-16 relative aspect-square overflow-hidden rounded border border-border/50 bg-muted flex-shrink-0">
+                              <div className="w-16 h-16 relative aspect-square overflow-hidden rounded border border-border/50 bg-white flex-shrink-0">
                                 <img
-                                  src={item.productImageUrl}
+                                  src={productPreviewSrc}
                                   alt={item.title}
-                                  className="h-full w-full object-cover"
+                                  className="h-full w-full object-contain"
                                 />
                                 <div className={overlay.containerClass}>
                                   <img
                                     src={item.designImageUrl}
                                     alt={item.title}
-                                    className={`${overlay.imageClass} opacity-90`}
-                                    style={{ filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.15))", mixBlendMode: "multiply" }}
+                                    className={`${overlay.imageClass}`}
+                                    style={{
+                                      filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.12))",
+                                      mixBlendMode: isPngDesign ? "normal" : "multiply",
+                                      opacity: isPngDesign ? 0.96 : 0.92,
+                                    }}
                                   />
                                 </div>
                               </div>

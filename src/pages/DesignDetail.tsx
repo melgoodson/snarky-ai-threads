@@ -8,10 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { ArrowLeft, Tag, Sparkles, Loader2, Truck, ShieldCheck, RefreshCw, Star, Package } from "lucide-react";
+import { ArrowLeft, Tag, Sparkles, Loader2, Truck, ShieldCheck, RefreshCw, Star, Package, Shirt, Palette } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { resolveDesignImage } from "@/lib/resolveDesignImage";
 import { AIMockupGenerator } from "@/components/AIMockupGenerator";
+import { LiveProductPreview } from "@/components/LiveProductPreview";
 import { WebsiteReviews } from "@/components/WebsiteReviews";
 
 import {
@@ -23,7 +24,8 @@ import {
   getProductType,
   cleanProductTitle,
   isRealColor,
-  getOverlayStyle
+  getOverlayStyle,
+  getSimpleHash
 } from "@/lib/variantUtils";
 
 interface Design {
@@ -59,6 +61,7 @@ const DesignDetail = () => {
   const [mockupPreview, setMockupPreview] = useState<string | null>(null);
   const [generatingMockup, setGeneratingMockup] = useState(false);
   const [mockupError, setMockupError] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"product" | "art">("product");
   // Convert an image URL to base64 data URL (in the browser)
   const imageToBase64 = (src: string): Promise<string> =>
     new Promise((resolve, reject) => {
@@ -71,7 +74,9 @@ const DesignDetail = () => {
         canvas.height = img.height;
         const ctx = canvas.getContext('2d')!;
         ctx.drawImage(img, 0, 0);
-        resolve(canvas.toDataURL('image/jpeg', 0.85));
+        // Preserve PNG alpha transparency so transparent designs don't get a black box
+        const isPng = src.toLowerCase().includes('.png');
+        resolve(isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.85));
       };
       img.onerror = () => reject(new Error('Failed to load image'));
       img.src = src;
@@ -298,21 +303,32 @@ const DesignDetail = () => {
     const variantTitle = selectedVariant?.title || "Default";
     const variantId = String(selectedVariant?.id || product.printify_product_id || "0");
 
-    const productImg = product.images?.[0];
-    const productSrc = productImg
-      ? (typeof productImg === 'string' ? productImg : productImg.src || productImg.url)
-      : null;
+    const resolvedDesignUrl = resolveDesignImage(design.image_url);
+    const rawProductImg = product.images?.[0];
+    const rawProductSrc = rawProductImg
+      ? (typeof rawProductImg === 'string' ? rawProductImg : rawProductImg.src || rawProductImg.url)
+      : undefined;
+    const cleanBlankMockup = getBlankMockup(rawProductSrc, product.title) || rawProductSrc;
+
+    // Persist generated AI mockup in sessionStorage so /checkout keeps it across navigation/reloads
+    if (mockupPreview) {
+      try {
+        sessionStorage.setItem(`custom_mockup_${getSimpleHash(resolvedDesignUrl)}`, mockupPreview);
+      } catch {
+        // Ignore sessionStorage quota errors
+      }
+    }
 
     const cartItem = {
       productId: product.id,
       title: `${design.title} - ${cleanProductTitle(product.title)}`,
       price: retailPrice,
       size: variantTitle,
-      image: resolveDesignImage(design.image_url),
+      image: resolvedDesignUrl,
       printifyProductId: product.printify_product_id,
       variantId: variantId,
-      designImageUrl: resolveDesignImage(design.image_url),
-      productImageUrl: productSrc || undefined,
+      designImageUrl: resolvedDesignUrl,
+      productImageUrl: cleanBlankMockup || undefined,
       mockupUrl: mockupPreview || undefined, // AI-generated product mockup
     };
 
@@ -453,15 +469,64 @@ const DesignDetail = () => {
 
           {/* Compact 2-column layout */}
            <div className="grid md:grid-cols-2 gap-8">
-            {/* LEFT: Sticky design image */}
+            {/* LEFT: Sticky Live Product Preview + Design Art switcher */}
             <div className="md:sticky md:top-4 md:self-start space-y-4">
-              <div className="aspect-square bg-white rounded-xl overflow-hidden flex items-center justify-center border border-border">
-                <img
-                  src={resolveDesignImage(design.image_url)}
-                  alt={design.title}
-                  className="w-full h-full object-contain p-4"
+              {currentProduct && (
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center rounded-lg border border-border bg-card p-1">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewMode("product")}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                        previewMode === "product"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Shirt className="h-3.5 w-3.5" />
+                      Live Product Preview
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewMode("art")}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                        previewMode === "art"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Palette className="h-3.5 w-3.5" />
+                      Design Art
+                    </button>
+                  </div>
+                  <span className="text-[11px] font-medium text-muted-foreground hidden sm:inline">
+                    Instant HD print preview
+                  </span>
+                </div>
+              )}
+
+              {previewMode === "product" && currentProduct ? (
+                <LiveProductPreview
+                  productTitle={currentProduct.title}
+                  productColor={selectedColor && isRealColor(selectedColor) ? selectedColor : "White"}
+                  baseMockupUrl={getBlankMockup(
+                    typeof currentProduct.images?.[0] === "string"
+                      ? currentProduct.images[0]
+                      : currentProduct.images?.[0]?.src || currentProduct.images?.[0]?.url,
+                    currentProduct.title
+                  )}
+                  designImageUrl={resolveDesignImage(design.image_url)}
+                  alt={`${design.title} on ${cleanProductTitle(currentProduct.title)}`}
                 />
-              </div>
+              ) : (
+                <div className="aspect-square bg-white rounded-xl overflow-hidden flex items-center justify-center border border-border">
+                  <img
+                    src={resolveDesignImage(design.image_url)}
+                    alt={design.title}
+                    className="w-full h-full object-contain p-4"
+                  />
+                </div>
+              )}
 
               {/* AI Product Preview Section — only renders mockup when explicitly requested */}
               <div className="rounded-xl border border-border bg-card p-4 space-y-3">

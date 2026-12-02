@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 interface ImageCarouselProps {
     images: string[];
     alt: string;
+    alts?: string[];
     autoPlay?: boolean;
     interval?: number;
 }
@@ -12,6 +13,7 @@ interface ImageCarouselProps {
 export const ImageCarousel = ({
     images,
     alt,
+    alts,
     autoPlay = true,
     interval = 5000,
 }: ImageCarouselProps) => {
@@ -53,7 +55,7 @@ export const ImageCarousel = ({
                         <img
                             key={i}
                             src={img}
-                            alt={`${alt} - view ${i + 1}`}
+                            alt={alts?.[i] || `${alt} - view ${i + 1}`}
                             className="w-full flex-shrink-0 object-cover"
                         />
                     ))}

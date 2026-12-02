@@ -248,29 +248,30 @@ export function useAnalytics() {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
   const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
-  /** Write page-view leave data (time_on_page + scroll_depth) via sendBeacon */
+  /** Write page-view leave data (time_on_page + scroll_depth) using keepalive PATCH (CORS-safe, survives unload) */
   const beaconUpdatePageView = useCallback(() => {
-    if (!currentPageViewId.current) return;
+    if (!currentPageViewId.current || !supabaseUrl || !supabaseAnonKey) return;
+    const pageViewId = currentPageViewId.current;
     const timeOnPage = Date.now() - pageStartTime.current;
     const payload = JSON.stringify({
       time_on_page_ms: timeOnPage,
       scroll_depth: maxScrollDepth.current,
     });
-    const url = `${supabaseUrl}/rest/v1/analytics_page_views?id=eq.${currentPageViewId.current}`;
-    const blob = new Blob([payload], { type: 'application/json' });
-    navigator.sendBeacon(
-      url + `&apikey=${supabaseAnonKey}`,
-      // sendBeacon PATCH isn't directly supported, so we fall back to async for in-app
-      // nav and only use beacon for true page exits (beforeunload / visibilitychange hidden)
-      blob
-    );
-    // Also fire async update (works for in-app route changes where page doesn't unload)
-    void Promise.resolve(
-      supabase
-        .from('analytics_page_views')
-        .update({ time_on_page_ms: timeOnPage, scroll_depth: maxScrollDepth.current })
-        .eq('id', currentPageViewId.current)
-    ).catch(() => {});
+    const url = `${supabaseUrl}/rest/v1/analytics_page_views?id=eq.${pageViewId}`;
+    // fetch with keepalive + credentials: 'omit' survives page unload like sendBeacon,
+    // sends a proper PostgREST PATCH, and avoids sendBeacon's credentials:'include' CORS rejection.
+    void fetch(url, {
+      method: 'PATCH',
+      keepalive: true,
+      credentials: 'omit',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: supabaseAnonKey,
+        Authorization: `Bearer ${supabaseAnonKey}`,
+        Prefer: 'return=minimal',
+      },
+      body: payload,
+    }).catch(() => {});
   }, [supabaseUrl, supabaseAnonKey]);
 
   /** Write session ended_at via async (heartbeat) and beacon (page exit) */

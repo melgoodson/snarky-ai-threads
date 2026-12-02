@@ -11,7 +11,7 @@ import {
 import { ShoppingCart, Trash2, Plus, Minus, Gift, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
-import { getOverlayStyle } from '@/lib/variantUtils';
+import { getBlankMockup, getOverlayStyle, getSimpleHash } from '@/lib/variantUtils';
 
 export const Cart = () => {
   const {
@@ -147,8 +147,15 @@ export const Cart = () => {
               <div className="flex-1 overflow-auto space-y-4">
                 {items.map(item => {
                   const isCustomized = item.title.toLowerCase().startsWith('custom');
-                  const hasLargeMockup = isCustomized && item.mockupUrl;
-                  const hasLargeFallback = isCustomized && !item.mockupUrl && item.productImageUrl && item.designImageUrl;
+                  const hash = item.designImageUrl ? getSimpleHash(item.designImageUrl) : '';
+                  const sessionMockup = hash ? (sessionStorage.getItem(`custom_mockup_${hash}`) || '') : '';
+                  const activeMockup = sessionMockup || item.mockupUrl;
+                  const cleanBaseProduct = item.productImageUrl
+                    ? getBlankMockup(item.productImageUrl, item.title) || item.productImageUrl
+                    : '';
+                  const isPngDesign = Boolean(item.designImageUrl && item.designImageUrl.toLowerCase().includes('.png'));
+                  const hasLargeMockup = isCustomized && activeMockup;
+                  const hasLargeFallback = isCustomized && !activeMockup && cleanBaseProduct && item.designImageUrl;
 
                   return (
                     <div
@@ -156,9 +163,9 @@ export const Cart = () => {
                       className="flex flex-col gap-3 p-4 border border-border rounded-lg bg-card"
                     >
                       {hasLargeMockup ? (
-                        <div className="rounded-lg overflow-hidden border border-border/50 bg-muted relative">
+                        <div className="rounded-lg overflow-hidden border border-border/50 bg-white relative">
                           <img
-                            src={item.mockupUrl}
+                            src={activeMockup}
                             alt={`${item.title} preview`}
                             className="w-full h-auto object-contain max-h-48"
                           />
@@ -167,11 +174,11 @@ export const Cart = () => {
                           </span>
                         </div>
                       ) : hasLargeFallback && (
-                        <div className="relative aspect-square max-h-48 overflow-hidden rounded-lg border border-border/50 bg-muted">
+                        <div className="relative aspect-square max-h-48 overflow-hidden rounded-lg border border-border/50 bg-white">
                           <img
-                            src={item.productImageUrl}
+                            src={cleanBaseProduct}
                             alt={`${item.title} base product`}
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-contain"
                           />
                           {(() => {
                             const overlay = getOverlayStyle(item.title);
@@ -180,8 +187,12 @@ export const Cart = () => {
                                 <img
                                   src={item.designImageUrl}
                                   alt={`${item.title} custom design`}
-                                  className={`${overlay.imageClass} opacity-90`}
-                                  style={{ filter: "drop-shadow(0px 2px 4px rgba(0,0,0,0.15))", mixBlendMode: "multiply" }}
+                                  className={`${overlay.imageClass}`}
+                                  style={{
+                                    filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.12))",
+                                    mixBlendMode: isPngDesign ? "normal" : "multiply",
+                                    opacity: isPngDesign ? 0.96 : 0.92,
+                                  }}
                                 />
                               </div>
                             );
@@ -194,30 +205,34 @@ export const Cart = () => {
 
                       <div className="flex gap-4">
                         {(() => {
-                          if (item.mockupUrl) {
+                          if (activeMockup) {
                             return (
                               <img
-                                src={item.mockupUrl}
+                                src={activeMockup}
                                 alt={item.title}
-                                className="w-20 h-20 object-cover rounded flex-shrink-0 border border-border/50"
+                                className="w-20 h-20 object-contain bg-white rounded flex-shrink-0 border border-border/50"
                               />
                             );
                           }
-                          if (item.productImageUrl && item.designImageUrl) {
+                          if (cleanBaseProduct && item.designImageUrl) {
                             const overlay = getOverlayStyle(item.title, 'small');
                             return (
-                              <div className="w-20 h-20 relative aspect-square overflow-hidden rounded border border-border/50 bg-muted flex-shrink-0">
+                              <div className="w-20 h-20 relative aspect-square overflow-hidden rounded border border-border/50 bg-white flex-shrink-0">
                                 <img
-                                  src={item.productImageUrl}
+                                  src={cleanBaseProduct}
                                   alt={item.title}
-                                  className="h-full w-full object-cover"
+                                  className="h-full w-full object-contain"
                                 />
                                 <div className={overlay.containerClass}>
                                   <img
                                     src={item.designImageUrl}
                                     alt={item.title}
-                                    className={`${overlay.imageClass} opacity-90`}
-                                    style={{ filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.15))", mixBlendMode: "multiply" }}
+                                    className={`${overlay.imageClass}`}
+                                    style={{
+                                      filter: "drop-shadow(0px 1px 2px rgba(0,0,0,0.12))",
+                                      mixBlendMode: isPngDesign ? "normal" : "multiply",
+                                      opacity: isPngDesign ? 0.96 : 0.92,
+                                    }}
                                   />
                                 </div>
                               </div>

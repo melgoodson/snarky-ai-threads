@@ -35,6 +35,11 @@ interface ProductData {
   originalPrice: number;
   image: string;
   images: string[];
+  imageAlts?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+  sizePricing?: Record<string, number>;
+  isDraft?: boolean;
   material: string;
   description: string;
   fit: string;
@@ -681,6 +686,76 @@ Why you'll love it:
       ],
     },
   },
+  "two-dogs-name-tag-shirt": {
+    title: "Two Dogs Name Tag Shirt — Heavyweight Tee",
+    subtitle: "Vintage Front Setup & Retro Name Tag Graphic • S–5XL",
+    category: "NEW DROP • ADULT HUMOR",
+    price: 15.69,
+    originalPrice: 35.69,
+    sizePricing: {
+      S: 15.69,
+      M: 15.69,
+      L: 15.69,
+      XL: 15.69,
+      "2XL": 17.69,
+      "3XL": 17.69,
+      "4XL": 19.69,
+      "5XL": 19.69,
+    },
+    isDraft: true,
+    seoTitle: "Two Dogs Name Tag Shirt — Heavyweight Graphic Tee | Snarky Humans",
+    seoDescription:
+      "Shop the viral Two Dogs Name Tag Heavyweight Tee from Snarky Humans. Vintage distressed front setup and retro badge print on Gildan 5000 cotton, sizes S–5XL.",
+    image: "/images/designs/two-dogs-combined-mockup-front-model.png",
+    images: [
+      "/images/designs/two-dogs-combined-mockup-front-model.png",
+      "/images/designs/two-dogs-combined-mockup-front-flatlay.png",
+      "/images/designs/two-dogs-combined-art-dark.png",
+    ],
+    imageAlts: [
+      "Male studio model wearing black Two Dogs Name Tag Shirt heavyweight crewneck tee with vintage chest typography and red name tag badge",
+      "Flat-lay black heavyweight crewneck t-shirt featuring vintage distressed setup lettering above a red and cream name tag graphic",
+      "Close-up of vintage distressed front setup typography and retro red and cream name tag graphic on dark charcoal background",
+    ],
+    productType: "shirt",
+    availableColors: [
+      { name: "Black", hex: "#000000" },
+      { name: "Dark Heather", hex: "#4A4A4A" },
+      { name: "Navy", hex: "#1B1F3B" },
+    ],
+    material:
+      "Solid colors (including Black) are 100% preshrunk cotton (5.3 oz/yd² / 180 g/m², Gildan® 5000); heather variants contain a cotton/polyester blend. Seamless double-needle collar, taped neck & shoulders. Single-sided front DTG print made to order via Printify.",
+    description: `Some names come from cherished family traditions. Others happen because your dad looked out the wrong window at the exact wrong moment. Set in distressed vintage screenprint lettering over a retro name-tag badge, the entire setup-to-punchline gag lands front and center before anyone has to ask.
+
+• Single-Sided Front DTG Print: High-contrast vintage ink finish across the chest on heavyweight Gildan® 5000 cotton (5.3 oz/yd² / 180 g/m²)
+• Built to Hold Shape: Seamless double-needle collar, taped neck & shoulders, double-needle sleeve and bottom hems
+• Material Truth Note: Solid colors (including Black) are 100% preshrunk cotton; heather variants contain a cotton/polyester blend. Made to order via Printify.
+• Eligible for our storewide Buy 3, Get 1 FREE promotion`,
+    fit: `Relaxed, true-to-size unisex fit (S–5XL). Size up for an oversized streetwear look.`,
+    care: `Machine wash cold, inside-out with similar colors. Tumble dry low or hang dry. Do not iron directly on the graphic.`,
+    sizeChart: {
+      cm: [
+        { size: "S", length: "71.1", width: "91.4", chest: "45.7" },
+        { size: "M", length: "73.7", width: "101.6", chest: "50.8" },
+        { size: "L", length: "76.2", width: "111.8", chest: "55.9" },
+        { size: "XL", length: "78.7", width: "122", chest: "61" },
+        { size: "2XL", length: "81.3", width: "132", chest: "66" },
+        { size: "3XL", length: "83.8", width: "142.2", chest: "71.1" },
+        { size: "4XL", length: "86", width: "152", chest: "76" },
+        { size: "5XL", length: "89", width: "162", chest: "81" },
+      ],
+      inches: [
+        { size: "S", length: "28", width: "36", chest: "18" },
+        { size: "M", length: "29", width: "40", chest: "20" },
+        { size: "L", length: "30", width: "44", chest: "22" },
+        { size: "XL", length: "31", width: "48", chest: "24" },
+        { size: "2XL", length: "32", width: "52", chest: "26" },
+        { size: "3XL", length: "33", width: "56", chest: "28" },
+        { size: "4XL", length: "33.9", width: "59.8", chest: "29.9" },
+        { size: "5XL", length: "35", width: "63.8", chest: "31.9" },
+      ],
+    },
+  },
 };
 
 const ProductDetail = () => {
@@ -690,7 +765,9 @@ const ProductDetail = () => {
   const { trackTikTokEvent } = useTikTokTracking();
   const product = PRODUCT_DATA[id as keyof typeof PRODUCT_DATA];
   const [selectedSize, setSelectedSize] = useState<string>("M");
-  const [selectedColor, setSelectedColor] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>(
+    () => product?.availableColors?.[0]?.name || ""
+  );
   const [mockupPreview, setMockupPreview] = useState<string | null>(null);
   const [generatingMockup, setGeneratingMockup] = useState(false);
 
@@ -723,19 +800,21 @@ const ProductDetail = () => {
     return null;
   }
 
-  const savings = product.originalPrice - product.price;
+  const activePrice = product.sizePricing?.[selectedSize] ?? product.price;
+  const savings = product.originalPrice - activePrice;
   const isGreetingCard = product.productType === "greeting-card";
   const isBlanket = product.productType === "blanket";
 
   const handleAddToCart = () => {
+    const colorSuffix = selectedColor ? `${selectedColor} / ` : "";
     addItem({
       productId: id!,
       title: product.title,
-      price: product.price,
-      size: selectedSize,
+      price: activePrice,
+      size: `${colorSuffix}${selectedSize}`,
       image: product.image,
       printifyProductId: id,
-      variantId: selectedSize,
+      variantId: `${colorSuffix}${selectedSize}`,
     });
   };
 
@@ -760,19 +839,23 @@ const ProductDetail = () => {
   };
 
   const seoTitle =
-    `${product.title} | Snarky Humans`.length <= 60
+    product.seoTitle ||
+    (`${product.title} | Snarky Humans`.length <= 60
       ? `${product.title} | Snarky Humans`
       : `${product.title} | Snarky`.length <= 60
       ? `${product.title} | Snarky`
-      : `${product.title.slice(0, 48)}... | Snarky`;
+      : `${product.title.slice(0, 48)}... | Snarky`);
   const rawMetaDesc = `${product.subtitle}. ${product.description ? product.description.replace(/\s+/g, ' ').trim() : ''}`.trim();
-  const seoMetaDesc = rawMetaDesc.length > 155 ? `${rawMetaDesc.slice(0, 152)}...` : rawMetaDesc;
+  const seoMetaDesc =
+    product.seoDescription ||
+    (rawMetaDesc.length > 155 ? `${rawMetaDesc.slice(0, 152)}...` : rawMetaDesc);
 
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={seoMetaDesc} />
+        {product.isDraft && <meta name="robots" content="noindex, nofollow" />}
         <link rel="canonical" href={`https://www.snarkyhumans.com/product/${id}`} />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={seoMetaDesc} />
@@ -781,6 +864,11 @@ const ProductDetail = () => {
         <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
       </Helmet>
       <Header />
+      {product.isDraft && (
+        <div className="bg-amber-500/15 border-b border-amber-500/30 text-amber-200 text-xs font-bold text-center py-2 px-4">
+          STAGING DRAFT PREVIEW — Unlisted (noindex) pending final publish confirmation.
+        </div>
+      )}
       <main className="flex-1 container px-4 py-6">
         <Button
           variant="ghost"
@@ -798,6 +886,7 @@ const ProductDetail = () => {
             <ImageCarousel
               images={product.images}
               alt={product.title}
+              alts={product.imageAlts}
             />
 
             {/* Auto-generated color mockup preview */}
@@ -838,7 +927,7 @@ const ProductDetail = () => {
               {/* Strikethrough pricing */}
               <div className="flex flex-wrap items-center gap-3 mt-3">
                 <p className="text-3xl font-black text-foreground">
-                  ${product.price.toFixed(2)}
+                  ${activePrice.toFixed(2)}
                 </p>
                 <p className="text-xl font-bold text-muted-foreground line-through">
                   ${product.originalPrice.toFixed(2)}

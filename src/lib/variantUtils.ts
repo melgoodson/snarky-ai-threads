@@ -275,6 +275,22 @@ export const getOverlayStyle = (title: string, sizeMode: 'default' | 'large' | '
   const t = title.toLowerCase();
   const isTote = t.includes('tote') || t.includes('bag');
   const isDeskMat = t.includes('desk mat') || t.includes('deskmat') || t.includes('mousepad');
+  const isHoodie = t.includes('hoodie') || t.includes('sweatshirt');
+  const isTee = t.includes('tee') || t.includes('shirt');
+
+  if (isHoodie) {
+    return {
+      containerClass: "absolute top-[26%] left-[30%] w-[40%] h-[36%] flex items-center justify-center pointer-events-none",
+      imageClass: "max-w-full max-h-full object-contain"
+    };
+  }
+
+  if (isTee) {
+    return {
+      containerClass: "absolute top-[22%] left-[28%] w-[44%] h-[44%] flex items-center justify-center pointer-events-none",
+      imageClass: "max-w-full max-h-full object-contain"
+    };
+  }
 
   if (isDeskMat) {
     if (sizeMode === 'large') {
