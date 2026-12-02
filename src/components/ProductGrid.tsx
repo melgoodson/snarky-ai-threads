@@ -389,7 +389,7 @@ export const ProductGrid = ({ categorySlug, section = "both" }: ProductGridProps
           );
         } else if (slug.includes("christmas") || slug.includes("holiday")) {
           fetchedDesigns = fetchedDesigns.filter((d) =>
-            ["Santa", "Christmas", "Hot Cocoa", "Snowman", "Choking Hazard", "Dig Bick", "Free Hugs", "Abduct Me", "RBF Champion"].some((t) => d.title.includes(t))
+            ["Santa", "Christmas", "Hot Cocoa", "Snowman", "New Year", "2026", "2027", "Choking Hazard", "Dig Bick", "Free Hugs", "Abduct Me", "RBF Champion"].some((t) => d.title.includes(t))
           );
         } else if (slug.includes("white-elephant") || slug.includes("gag")) {
           fetchedDesigns = fetchedDesigns.filter((d) =>

@@ -14,7 +14,7 @@ interface HolidayDesign {
   description: string;
   image_url: string;
   category: string;
-  vibe: "snarky" | "cozy";
+  vibe: "snarky" | "cozy" | "newyear";
   badge: string;
   price: number;
   originalPrice: number;
@@ -93,12 +93,64 @@ export const HOLIDAY_DESIGNS: HolidayDesign[] = [
     price: 15.69,
     originalPrice: 35.69,
   },
+  {
+    id: "140c70f6-c1d4-41cb-9333-4a2f1e5611cf",
+    title: "Happy New Year 2026 — Champagne & Fireworks",
+    description:
+      "Festive gold and silver glitter 'Happy New Year' celebration artwork with popping champagne, clinking flutes, fireworks, black top hat, midnight clock, and 2026 calendar.",
+    image_url: "/images/designs/holiday-happy-new-year-champagne-2026.png",
+    category: "NEW YEAR'S",
+    vibe: "newyear",
+    badge: "🥂 NEW YEAR DROP",
+    price: 15.69,
+    originalPrice: 35.69,
+  },
+  {
+    id: "b7d46178-0b1e-49d7-9d11-89914e05084e",
+    title: "Goodbye 2026, Hello 2027 — Bigger Goals, Less BS",
+    description:
+      "Bold gold-and-black 'Goodbye 2026, Hello 2027' New Year graphic with a steaming 'New Year. Fresh Vibes. Bigger Goals. Less BS.' coffee mug, golden hourglass, and Less Drama checklist.",
+    image_url: "/images/designs/holiday-goodbye-2026-hello-2027-less-bs.png",
+    category: "NEW YEAR'S",
+    vibe: "newyear",
+    badge: "🥂 NEW YEAR DROP",
+    price: 15.69,
+    originalPrice: 35.69,
+  },
+  {
+    id: "8abc7c74-2132-4bbb-8c4b-5b3e1a4ee065",
+    title: "New Year 2027 — New Chapter. Same Me. Just Better.",
+    description:
+      "Glamorous gold-and-black 'New Year 2027' party graphic with foil balloon numbers, gold disco ball, champagne flute, skyline-fireworks sunglasses, and 'New Chapter. Same Me. Just Better.' lettering.",
+    image_url: "/images/designs/holiday-new-year-2027-same-me-just-better.png",
+    category: "NEW YEAR'S",
+    vibe: "newyear",
+    badge: "🥂 NEW YEAR DROP",
+    price: 15.69,
+    originalPrice: 35.69,
+  },
+  {
+    id: "71b18428-cebb-4d94-8f5d-20fe4eff689d",
+    title: "New Year 2027 Cat — Same Me. Bigger Dreams. Less Drama.",
+    description:
+      "Unbothered cat wearing a glitter 2027 top hat and fireworks sunglasses lounging with a champagne flute alongside bold gold 'New Year 2027 — Same Me. Bigger Dreams. Less Drama.' lettering.",
+    image_url: "/images/designs/holiday-new-year-2027-cat-less-drama.png",
+    category: "NEW YEAR'S",
+    vibe: "newyear",
+    badge: "🥂 NEW YEAR DROP",
+    price: 15.69,
+    originalPrice: 35.69,
+  },
 ];
 
 const Holidays = () => {
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<"all" | "snarky" | "cozy">("all");
+  const [filter, setFilter] = useState<"all" | "snarky" | "cozy" | "newyear">("all");
   const [showOnShirt, setShowOnShirt] = useState(false);
+
+  const snarkyCount = HOLIDAY_DESIGNS.filter((d) => d.vibe === "snarky").length;
+  const cozyCount = HOLIDAY_DESIGNS.filter((d) => d.vibe === "cozy").length;
+  const newYearCount = HOLIDAY_DESIGNS.filter((d) => d.vibe === "newyear").length;
 
   const visibleDesigns =
     filter === "all"
@@ -108,10 +160,10 @@ const Holidays = () => {
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Snarky Humans Holidays & Christmas Collection",
+    name: "Snarky Humans Holidays, Christmas & New Year Collection",
     url: "https://www.snarkyhumans.com/holidays",
     description:
-      "Shop Snarky Humans Holiday & Christmas designs on heavyweight tees, cozy hoodies, mugs, journals, and tote bags. Buy 3, Get 1 Free storewide.",
+      "Shop Snarky Humans Holiday, Christmas & New Year designs on heavyweight tees, cozy hoodies, mugs, journals, and tote bags. Buy 3, Get 1 Free storewide.",
     mainEntity: {
       "@type": "ItemList",
       itemListElement: HOLIDAY_DESIGNS.map((d, idx) => ({
@@ -126,19 +178,19 @@ const Holidays = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Holiday &amp; Christmas Shirts &amp; Gifts | Snarky Humans</title>
+        <title>Holiday, Christmas &amp; New Year Shirts | Snarky Humans</title>
         <meta
           name="description"
-          content="Shop Snarky Humans holiday & Christmas designs on funny tees, cozy hoodies, mugs, and custom gifts. Buy 3, Get 1 FREE storewide."
+          content="Shop Snarky Humans Christmas & New Year 2026–2027 designs on funny tees, cozy hoodies, mugs, and custom gifts. Buy 3, Get 1 FREE storewide."
         />
         <link rel="canonical" href="https://www.snarkyhumans.com/holidays" />
         <meta
           property="og:title"
-          content="Holiday & Christmas Shirts & Gifts | Snarky Humans"
+          content="Holiday, Christmas & New Year Shirts | Snarky Humans"
         />
         <meta
           property="og:description"
-          content="Shop Snarky Humans holiday & Christmas designs on funny tees, cozy hoodies, mugs, and custom gifts. Buy 3, Get 1 FREE storewide."
+          content="Shop Snarky Humans Christmas & New Year 2026–2027 designs on funny tees, cozy hoodies, mugs, and custom gifts. Buy 3, Get 1 FREE storewide."
         />
         <meta property="og:url" content="https://www.snarkyhumans.com/holidays" />
         <meta property="og:type" content="website" />
@@ -166,11 +218,11 @@ const Holidays = () => {
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-none">
-                SNARKY <span className="text-[#ef5350]">HOLIDAYS</span> &amp; CHRISTMAS DROPS
+                SNARKY <span className="text-[#ef5350]">HOLIDAYS</span>: CHRISTMAS &amp; NEW YEAR&apos;S
               </h1>
 
               <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
-                From unfiltered Santa sarcasm to cozy hot-cocoa Christmas vibes—pick any holiday design below and print it on heavyweight cotton tees, fleece hoodies, ceramic mugs, hardcover journals, or tote bags.
+                From unfiltered Santa sarcasm and cozy hot-cocoa Christmas vibes to bold New Year&apos;s 2026–2027 party drops—pick any design below and print it on heavyweight cotton tees, fleece hoodies, ceramic mugs, hardcover journals, or tote bags.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -205,7 +257,7 @@ const Holidays = () => {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
                 <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
-                  CHRISTMAS &amp; HOLIDAY{" "}
+                  CHRISTMAS &amp; NEW YEAR{" "}
                   <span className="text-primary">DESIGNS</span>
                 </h2>
                 <p className="text-sm sm:text-base text-muted-foreground mt-1">
@@ -215,7 +267,7 @@ const Holidays = () => {
 
               <div className="flex flex-wrap items-center gap-3">
                 {/* Vibe Filter Pills */}
-                <div className="inline-flex items-center rounded-lg border border-border bg-card p-1">
+                <div className="inline-flex flex-wrap items-center rounded-lg border border-border bg-card p-1">
                   <button
                     type="button"
                     onClick={() => setFilter("all")}
@@ -236,7 +288,7 @@ const Holidays = () => {
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    Snarky Santa (2)
+                    Snarky Santa ({snarkyCount})
                   </button>
                   <button
                     type="button"
@@ -247,7 +299,18 @@ const Holidays = () => {
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    Cozy Vibes (4)
+                    Cozy Christmas ({cozyCount})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFilter("newyear")}
+                    className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                      filter === "newyear"
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    New Year&apos;s ({newYearCount})
                   </button>
                 </div>
 
