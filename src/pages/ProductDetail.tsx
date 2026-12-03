@@ -35,6 +35,7 @@ interface ProductData {
   originalPrice: number;
   image: string;
   designImageUrl?: string;
+  printifyProductId?: string;
   images: string[];
   imageAlts?: string[];
   seoTitle?: string;
@@ -711,6 +712,7 @@ Why you'll love it:
       "A red-and-cream name tag and vintage lettering give Dad's naming story a front-row seat on this black heavyweight tee.",
     image: "/images/designs/two-dogs-combined-front-model.png",
     designImageUrl: "/images/designs/two-dogs-combined-front-artwork.png",
+    printifyProductId: "6b116b6b7335de7d730c8940",
     images: [
       "/images/designs/two-dogs-combined-front-model.png",
       "/images/designs/two-dogs-combined-front-flatlay.png",
@@ -816,7 +818,7 @@ const ProductDetail = () => {
       image: product.image,
       productImageUrl: product.image,
       designImageUrl: product.designImageUrl || product.image,
-      printifyProductId: id,
+      printifyProductId: product.printifyProductId || id,
       variantId: resolvedVariantLabel,
     });
   };
