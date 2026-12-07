@@ -193,10 +193,12 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     let customerSent = false;
+    let provider: "ses" | "resend" | "none" = "none";
     let customerResultData: any = customerSesResult;
 
     if (customerSesResult.success) {
       customerSent = true;
+      provider = "ses";
       console.log(`[send-order-confirmation] Customer confirmation sent via SES to ${email}, msgId=${customerSesResult.messageId}`);
     } else {
       console.warn(`[send-order-confirmation] SES failed for customer: ${customerSesResult.error}. Attempting Resend fallback...`);
@@ -211,9 +213,15 @@ const handler = async (req: Request): Promise<Response> => {
             subject: "Order locked in. We're on it. 🔥",
             html: customerHtml,
           });
-          customerSent = true;
-          customerResultData = resendResponse;
-          console.log(`[send-order-confirmation] Customer confirmation sent via Resend to ${email}`);
+          if (!resendResponse.error) {
+            customerSent = true;
+            provider = "resend";
+            customerResultData = resendResponse;
+            console.log(`[send-order-confirmation] Customer confirmation sent via Resend to ${email}`);
+          } else {
+            console.error("[send-order-confirmation] Resend customer send returned error:", resendResponse.error);
+            customerResultData = resendResponse.error;
+          }
         } catch (resendErr) {
           console.error("[send-order-confirmation] Resend customer send failed:", resendErr);
         }
@@ -257,7 +265,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    return new Response(JSON.stringify({ success: true, detail: customerResultData }), {
+    return new Response(JSON.stringify({ success: true, provider, detail: customerResultData }), {
       status: 200,
       headers: {
         "Content-Type": "application/json",

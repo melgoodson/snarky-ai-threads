@@ -376,7 +376,13 @@ export default function AdminDashboard() {
     let filtered = orders;
 
     if (statusFilter !== "all") {
-      filtered = filtered.filter((order) => order.status === statusFilter);
+      if (statusFilter === "completed") {
+        filtered = filtered.filter(
+          (order) => order.status === "completed" || order.status === "delivered"
+        );
+      } else {
+        filtered = filtered.filter((order) => order.status === statusFilter);
+      }
     }
 
     if (searchQuery) {
@@ -1120,7 +1126,7 @@ export default function AdminDashboard() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-3xl font-bold text-green-600">
-                      {orders.filter((o) => o.status === "completed").length}
+                      {orders.filter((o) => o.status === "completed" || o.status === "delivered").length}
                     </p>
                   </CardContent>
                 </Card>
@@ -1176,7 +1182,9 @@ export default function AdminDashboard() {
                         <SelectItem value="all">All Orders</SelectItem>
                         <SelectItem value="paid">Paid (New)</SelectItem>
                         <SelectItem value="processing">Processing</SelectItem>
-                        <SelectItem value="completed">Completed/Delivered</SelectItem>
+                        <SelectItem value="shipped">Shipped</SelectItem>
+                        <SelectItem value="completed">Completed / Delivered</SelectItem>
+                        <SelectItem value="canceled">Canceled</SelectItem>
                       </SelectContent>
                     </Select>
 
@@ -1240,8 +1248,14 @@ export default function AdminDashboard() {
                                     )
                                   ) : order.fulfillment_status && order.fulfillment_status !== "pending" ? (
                                     <Badge variant="outline" className="capitalize">{order.fulfillment_status}</Badge>
+                                  ) : pData?.printify_order_id ? (
+                                    <Badge variant="outline" className="capitalize text-blue-600 border-blue-200">
+                                      Submitted to Printify
+                                    </Badge>
                                   ) : (
-                                      <span className="text-xs text-muted-foreground italic">Processing via Printify</span>
+                                    <Badge variant="outline" className="text-amber-600 border-amber-300 bg-amber-50/50">
+                                      Not sent to Printify
+                                    </Badge>
                                   );
                                 })()}
                               </TableCell>

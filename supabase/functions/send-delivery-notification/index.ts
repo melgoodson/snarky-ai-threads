@@ -186,10 +186,12 @@ serve(async (req) => {
     });
 
     let customerSent = false;
+    let provider: "ses" | "resend" | "none" = "none";
     let customerResultData: any = customerSesResult;
 
     if (customerSesResult.success) {
       customerSent = true;
+      provider = "ses";
       console.log(`[send-delivery-notification] Delivery notification sent via SES to ${email}, msgId=${customerSesResult.messageId}`);
     } else {
       console.warn(`[send-delivery-notification] SES failed for customer: ${customerSesResult.error}. Attempting Resend fallback...`);
@@ -204,9 +206,15 @@ serve(async (req) => {
             subject: "Your snarky gear just landed. 🎁",
             html: customerHtml,
           });
-          customerSent = true;
-          customerResultData = resendResponse;
-          console.log(`[send-delivery-notification] Delivery notification sent via Resend to ${email}`);
+          if (!resendResponse.error) {
+            customerSent = true;
+            provider = "resend";
+            customerResultData = resendResponse;
+            console.log(`[send-delivery-notification] Delivery notification sent via Resend to ${email}`);
+          } else {
+            console.error("[send-delivery-notification] Resend customer send returned error:", resendResponse.error);
+            customerResultData = resendResponse.error;
+          }
         } catch (resendErr) {
           console.error("[send-delivery-notification] Resend customer send failed:", resendErr);
         }
@@ -251,7 +259,7 @@ serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ success: true, detail: customerResultData }),
+      JSON.stringify({ success: true, provider, detail: customerResultData }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
