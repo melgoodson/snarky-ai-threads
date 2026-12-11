@@ -1176,4 +1176,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.snarkyhumans.com/blog/snarky-t-shirts-that-say-what-you-re-thinking</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.snarkyhumans.com/blog/funny-valentine-s-day-custom-gifts-ditch-the-teddy-bear</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
